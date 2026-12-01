@@ -212,13 +212,13 @@ main.main-game { max-width: none; padding: 0; display: block; }
 .title-screen { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 40px; align-items: center; }
 .hero { display: grid; justify-items: center; gap: 4px; text-align: center; }
 .logo { margin: 0; }
-.logo svg { display: block; width: 100%; height: auto; overflow: visible; }
+.logo img { display: block; width: 100%; height: auto; }
 .logo-big { width: min(100%, 56vh, 480px); rotate: -3deg; filter: drop-shadow(0 10px 0 #b0285a22) drop-shadow(0 16px 20px #7d1c4033); animation: logo-in .8s var(--spring) both; }
 @keyframes logo-in { from { scale: .5; rotate: -14deg; opacity: 0; } }
-.logo-sparkle { transform-box: fill-box; transform-origin: center; animation: twinkle 2.2s ease-in-out infinite; }
-.logo-sparkle:nth-of-type(2n) { animation-delay: .7s; }
-.logo-sparkle:nth-of-type(3n) { animation-delay: 1.4s; }
-@keyframes twinkle { 50% { scale: .45; opacity: .5; } }
+/* depois de entrar, o adesivo balança devagar, como pendurado na parede */
+.logo-big img { transform-origin: 50% 0; animation: logo-sway 4.5s ease-in-out .8s infinite; }
+@keyframes logo-sway { 50% { rotate: 2deg; translate: 0 -4px; } }
+@media (prefers-reduced-motion: reduce) { .logo-big, .logo-big img { animation: none; } }
 .hero-chef { display: flex; align-items: flex-end; gap: 6px; margin-top: -6px; }
 .hero-chef .chef { width: clamp(110px, 21vh, 190px); }
 /* o chef da tela de título acena com a mão direita */
